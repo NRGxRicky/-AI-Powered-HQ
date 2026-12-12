@@ -1,0 +1,100 @@
+{
+  "disciplines": [
+    {
+      "id": "identity",
+      "icon": "Aa",
+      "title": "Identidad de marca",
+      "description": "Naming, sistemas de logotipos, tipografía, color y pautas: diseñado para vivir en cualquier lugar donde aparezca tu marca.",
+      "href": "/services#identity"
+    },
+    {
+      "id": "visuals",
+      "icon": "IA",
+      "title": "Visuales de IA",
+      "description": "Fotografía, ilustración y 3D: dirigidos por humanos, generados a una escala sin precedentes.",
+      "href": "/services#visuals"
+    },
+    {
+      "id": "web",
+      "icon": "Web",
+      "title": "Web y producto",
+      "description": "Sitios de marketing e interfaz de usuario de producto desarrollados con pulido de grado de ingeniería en semanas, no trimestres.",
+      "href": "/services#web"
+    },
+    {
+      "id": "campaigns",
+      "icon": "Campaña",
+      "title": "Campañas de lanzamiento",
+      "description": "Narrativa, creatividad, publicidad paga y orgánica: un solo estudio que lleva tu historia hasta el mercado.",
+      "href": "/services#campaigns"
+    },
+    {
+      "id": "motion",
+      "icon": "Cine",
+      "title": "Motion y cine",
+      "description": "Cortos, bucles, transmisión y recortes para redes sociales: producidos con una infraestructura híbrida de IA y acción real.",
+      "href": "/services#motion"
+    },
+    {
+      "id": "tools",
+      "icon": "Herr.",
+      "title": "Herramientas de IA a la medida",
+      "description": "Herramientas internas a la medida, motores de contenido y modelos entrenados con tu marca que tu equipo realmente puede usar.",
+      "href": "/services#tools"
+    }
+  ],
+  "process": [
+    {
+      "step": "01",
+      "title": "Descubrir",
+      "description": "Auditoría, entrevistas, posicionamiento. Nos alineamos con la apuesta del proyecto antes de tocar un solo píxel."
+    },
+    {
+      "step": "02",
+      "title": "Dirigir",
+      "description": "Dirección de arte, prompts y selección de modelos: construidos bajo una sola tesis creativa."
+    },
+    {
+      "step": "03",
+      "title": "Generar",
+      "description": "Centenares de variaciones, evaluadas y filtradas por diseñadores experimentados, no por algoritmos."
+    },
+    {
+      "step": "04",
+      "title": "Entregar",
+      "description": "Pulido final, ingeniería y lanzamiento: entregado listo para crecer."
+    }
+  ],
+  "deliverables": [
+    {
+      "title": "Manual de marca",
+      "description": "Un archivo vivo de Figma + PDF que cubre el logotipo, tipografía, color, imágenes, voz y casos de uso.",
+      "icon": "Aa"
+    },
+    {
+      "title": "Biblioteca de activos",
+      "description": "Centenares de renders, bucles y fotos alineadas a la marca: clasificados, etiquetados y listos.",
+      "icon": "Library"
+    },
+    {
+      "title": "Sitio de producción",
+      "description": "Código base de Astro + React, completamente documentado, probado e implementado en tu servidor.",
+      "icon": "Code"
+    },
+    {
+      "title": "Videos de lanzamiento",
+      "description": "Video principal más recortes para redes sociales entregados en todas las relaciones de aspecto que necesites.",
+      "icon": "Video"
+    },
+    {
+      "title": "Modelos entrenados con tu marca",
+      "description": "Modelos privados y ajustados de imagen + copia que tu equipo puede seguir ejecutando después de que entreguemos.",
+      "icon": "Model"
+    },
+    {
+      "title": "Alianza continua",
+      "description": "Retenedor mensual opcional para campañas continuas, diseño de productos o desarrollo de herramientas.",
+      "icon": "Partner"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import Nav from '../components/Nav.jsx';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+}
+
+const { 
+  title = "AI-powered-hq — Ideas in. Brands out. Powered by AI", 
+  description = "AI-powered-hq es un estudio creativo de próxima generación que combina IA con destreza humana para construir identidades de marca audaces, visuales y campañas, más rápido que cualquier agencia tradicional.",
+  ogImage = "/og-default.png"
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="es" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#7a43f5" />
+    
+    {/* Open Graph / Facebook */}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI-powered-hq" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    
+    {/* Twitter */}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    
+    <ClientRouter />
+
+    {/* Theme initialization script */}
+    <script is:inline>
+      const getTheme = () => {
+        if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
+          return localStorage.getItem('theme');
+        }
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          return 'dark';
+        }
+        return 'light';
+      };
+      
+      const theme = getTheme();
+      if (theme === 'dark') {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    </script>
+  </head>
+  <body class="bg-bg text-fg min-h-screen flex flex-col relative overflow-x-hidden selection:bg-accent/20 selection:text-accent">
+    
+    {/* Glow decorations */}
+    <div class="pointer-events-none fixed inset-0 z-50 h-screen w-screen overflow-hidden opacity-50 dark:opacity-85">
+      <svg class="absolute inset-0 h-full w-full">
+        <defs>
+          <linearGradient id="page-glow-grad" x1="0%" x2="100%" y1="0%" y2="0%">
+            <stop offset="0%" stop-color="#88a2ff" />
+            <stop offset="25%" stop-color="#ffb2f7" />
+            <stop offset="50%" stop-color="#c0e0ff" />
+            <stop offset="75%" stop-color="#ab9dff" />
+            <stop offset="100%" stop-color="#88a2ff" />
+            <animateTransform 
+              attributeName="gradientTransform" 
+              type="rotate" 
+              from="0 .5 .5" 
+              to="360 .5 .5" 
+              dur="12s" 
+              repeatCount="indefinite" 
+            />
+          </linearGradient>
+          <filter id="mask-blur">
+            <feGaussianBlur stdDeviation="30" />
+          </filter>
+          <mask id="glow-mask">
+            <rect fill="none" stroke="white" stroke-width="25" filter="url(#mask-blur)" width="100%" height="100%" x="0" y="0" />
+          </mask>
+        </defs>
+        <rect fill="url(#page-glow-grad)" width="100%" height="100%" mask="url(#glow-mask)" opacity="0.12" x="0" y="0" />
+      </svg>
+    </div>
+
+    <Nav client:load />
+    
+    <main class="flex-1 w-full pt-28 pb-12 flex flex-col">
+      <slot />
+    </main>
+  </body>
+</html>

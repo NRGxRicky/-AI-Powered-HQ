@@ -1,0 +1,160 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SectionHead from '../components/SectionHead.astro';
+import { Check, ArrowRight } from 'lucide-react';
+
+const tiers = [
+  {
+    title: "Sprint de Identidad",
+    price: "$24k",
+    period: "2 semanas",
+    description: "Un sistema de identidad de marca completo, listo para lanzar. Ideal para startups en etapa previa al lanzamiento y rediseños.",
+    features: [
+      "Revisión de posicionamiento y naming",
+      "Sistema de logotipos y marcas",
+      "Pautas de color, tipografía y tono",
+      "Manual de marca (Figma + PDF)",
+      "Biblioteca de activos inicial (30+ renders)"
+    ],
+    cta: "Iniciar sprint",
+    popular: false
+  },
+  {
+    title: "Paquete de Lanzamiento",
+    price: "$72k",
+    period: "6 semanas",
+    description: "Identidad + sitio de marketing + campaña de lanzamiento. Nuestra colaboración más popular.",
+    features: [
+      "Todo lo incluido en el Sprint de Identidad",
+      "Sitio de marketing (Astro + React)",
+      "Video principal de lanzamiento (60s + recortes)",
+      "Kit de campaña pagada y orgánica",
+      "Apoyo de relaciones públicas y el día del lanzamiento",
+      "Optimización post-lanzamiento por 60 días"
+    ],
+    cta: "Reservar llamada",
+    popular: true
+  },
+  {
+    title: "Socio de Estudio",
+    price: "$28k",
+    period: "mes",
+    description: "Un equipo creativo integrado para empresas que realizan entregas semanales.",
+    features: [
+      "Diseñador senior y Project Manager dedicado",
+      "Dos sprints creativos al mes",
+      "Cola de prioridad y acceso directo a Slack",
+      "Modelos de imagen personalizados y ajustados",
+      "Revisiones de estrategia trimestrales"
+    ],
+    cta: "Habla con nosotros",
+    popular: false
+  }
+];
+
+const addons = [
+  { title: "Video de lanzamiento", description: "Video de 60 segundos híbrido de IA y acción real con banda sonora personalizada." },
+  { title: "Sprint de interfaz (UI) de producto", description: "Diseños de alta fidelidad y prototipos interactivos para los flujos principales." },
+  { title: "Modelo entrenado con tu marca", description: "Un modelo de difusión privado y ajustado para la generación de imágenes de tu marca." },
+  { title: "Kit de campaña pagada", description: "Variantes de diseño y plantillas de copia para las principales plataformas de anuncios." }
+];
+---
+
+<Layout title="Precios — AI-powered-hq" description="Precios transparentes y de tarifa plana para sprints de marca, producto y campaña. Sin retenedores complejos.">
+  <div class="relative mx-auto max-w-6xl px-6 py-12 flex flex-col gap-20">
+    
+    {/* Page Header */}
+    <SectionHead 
+      eyebrow="Planes de Precios"
+      title="Sprints predecibles. Cero misterio."
+      description="Cada colaboración se define por adelantado en base a un único entregable. Si el brief se expande, te avisamos y recotizamos antes de tocar un píxel."
+    />
+
+    {/* Pricing Cards Grid */}
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+      {tiers.map((tier) => (
+        <div class={`bg-card border p-8 rounded-3xl shadow-sm flex flex-col justify-between min-h-[500px] relative ${
+          tier.popular ? 'border-accent shadow-soft-lift ring-1 ring-accent/30 bg-accent/2' : 'border-rule'
+        }`}>
+          {tier.popular && (
+            <span class="absolute top-4 right-4 bg-accent text-white text-[10px] font-bold font-mono px-3 py-1 rounded-full uppercase tracking-wider">
+              Más Popular
+            </span>
+          )}
+          
+          <div class="flex flex-col gap-6">
+            <div>
+              <h3 class="text-xl font-bold text-fg">{tier.title}</h3>
+              <p class="text-xs text-fg-muted mt-2 leading-relaxed">{tier.description}</p>
+            </div>
+            
+            <div class="flex items-baseline gap-1 mt-2">
+              <span class="text-4xl sm:text-5xl font-display font-black text-fg">{tier.price}</span>
+              <span class="text-sm font-semibold text-fg-muted">/ {tier.period}</span>
+            </div>
+
+            <div class="rule-x"></div>
+
+            <ul class="flex flex-col gap-3">
+              {tier.features.map((feat) => (
+                <li class="flex items-start gap-2.5 text-xs text-fg">
+                  <Check className="size-4 text-accent shrink-0 mt-0.5" />
+                  <span>{feat}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="mt-8 pt-4">
+            <a 
+              href="/contact" 
+              class={`w-full justify-center ${tier.popular ? 'btn-primary' : 'btn-ghost border border-rule bg-card'}`}
+            >
+              {tier.cta}
+              <ArrowRight className="size-4" />
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    {/* Add-ons Section */}
+    <div class="border-t border-rule pt-20">
+      <SectionHead 
+        eyebrow="A la Carta"
+        title="Módulos adicionales, cuando los necesites."
+        description="Cada sprint se puede ampliar con módulos adicionales de precio fijo. Siempre cotizados por adelantado."
+      />
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-8">
+        {addons.map((addon) => (
+          <div class="bg-card border border-rule p-6 rounded-2xl flex flex-col gap-2">
+            <h4 class="text-base font-bold text-fg flex items-center gap-2">
+              <span class="size-2 rounded-full bg-accent"></span>
+              {addon.title}
+            </h4>
+            <p class="text-xs text-fg-muted leading-relaxed pl-4">{addon.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    {/* Consultation Section */}
+    <div class="border-t border-rule pt-16 flex flex-col sm:flex-row justify-between items-center gap-8 bg-card/10 p-8 rounded-3xl text-center sm:text-left">
+      <div class="flex flex-col gap-2 max-w-md">
+        <h3 class="text-2xl font-bold text-fg">Definamos el alcance juntos.</h3>
+        <p class="text-sm text-fg-muted leading-relaxed">
+          Una llamada de definición de 30 minutos, una propuesta estructurada de una página y una cifra clara, entregados en un solo día hábil.
+        </p>
+      </div>
+      <div class="flex items-center gap-4 shrink-0 flex-wrap justify-center">
+        <a href="/work" class="btn-ghost text-sm">Ver nuestro trabajo</a>
+        <a href="/contact" class="btn-primary text-sm flex items-center gap-2">
+          Reservar llamada
+          <ArrowRight className="size-4" />
+        </a>
+      </div>
+    </div>
+
+  </div>
+</Layout>

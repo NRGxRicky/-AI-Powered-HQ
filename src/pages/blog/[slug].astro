@@ -1,0 +1,90 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import blog from '../../data/blog.json';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+
+export async function getStaticPaths() {
+  return blog.map((post) => ({
+    params: { slug: post.slug },
+    props: { post }
+  }));
+}
+
+const { post } = Astro.props;
+---
+
+<Layout 
+  title={`${post.title} — AI-powered-hq`}
+  description={post.description}
+>
+  <div class="relative mx-auto max-w-3xl px-6 py-8 flex flex-col gap-10">
+    {/* Back link & meta */}
+    <div class="flex items-center justify-between border-b border-rule pb-6">
+      <a href="/blog" class="btn-ghost !px-3 !py-1.5 text-xs flex items-center gap-1.5">
+        <ArrowLeft className="size-3.5" />
+        Ver lecturas
+      </a>
+      <div class="flex items-center gap-2">
+        <span class="chip font-bold !py-1 !px-2.5 !text-[10px]">{post.category}</span>
+        <span class="text-xs font-mono font-bold text-fg-muted">{post.date}</span>
+      </div>
+    </div>
+
+    {/* Title block */}
+    <div class="flex flex-col gap-4">
+      <h1 class="font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-fg leading-tight">
+        {post.title}
+      </h1>
+      <p class="text-lg text-fg-muted leading-relaxed font-medium">
+        {post.description}
+      </p>
+    </div>
+
+    {/* Horizontal divider */}
+    <div class="rule-x"></div>
+
+    {/* Article body copy */}
+    <article class="flex flex-col gap-6 text-base text-fg/90 leading-relaxed font-normal">
+      {post.paragraphs.map((p) => (
+        <p>{p}</p>
+      ))}
+    </article>
+
+    {/* Next Article Footer Navigation */}
+    <div class="border-t border-rule mt-12 pt-12 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex flex-col items-start gap-1">
+        <span class="text-[10px] font-mono uppercase tracking-wider text-fg-muted">Siguiente artículo</span>
+        <a 
+          href={`/blog/${post.nextSlug}`}
+          class="text-xl font-bold text-fg hover:text-accent transition-colors flex items-center gap-1.5 group"
+        >
+          {post.nextTitle}
+          <ArrowRight className="size-5 group-hover:translate-x-1 transition-transform" />
+        </a>
+      </div>
+    </div>
+
+    {/* Bottom Newsletter Box */}
+    <div class="mt-16 py-12 border-t border-rule bg-card/15 rounded-3xl px-8 text-center flex flex-col items-center gap-5">
+      <h3 class="font-display text-2xl font-bold tracking-tight text-fg">
+        Recibe las notas del estudio
+      </h3>
+      <p class="text-xs text-fg-muted max-w-sm leading-relaxed">
+        Un breve correo mensual: nuevos ensayos, detrás de escena y desgloses estructurales.
+      </p>
+      <form class="flex flex-col sm:flex-row gap-3 w-full max-w-sm mt-2" onsubmit="event.preventDefault()">
+        <input 
+          type="email" 
+          placeholder="Ingresa tu correo electrónico" 
+          required
+          class="flex-1 px-4 py-2 rounded-full border border-rule bg-card text-xs text-fg placeholder:text-fg-muted/60 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all"
+        />
+        <button type="submit" class="btn-primary py-2 px-5 justify-center text-xs gap-1.5 shrink-0">
+          Suscribirse
+          <ArrowRight className="size-3.5" />
+        </button>
+      </form>
+    </div>
+
+  </div>
+</Layout>

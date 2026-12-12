@@ -1,0 +1,151 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.jsx';
+import LogoRow from '../components/LogoRow.jsx';
+import SectionHead from '../components/SectionHead.astro';
+import BentoGrid from '../components/BentoGrid.jsx';
+import ServiceGrid from '../components/ServiceGrid.jsx';
+import { ArrowRight, HelpCircle, ChevronRight } from 'lucide-react';
+
+const testimonials = [
+  {
+    quote: "FLUX reemplazó a tres proveedores y una presentación de diapositivas, y aun así entregó más rápido que cualquiera de ellos. No es una agencia; es una ventaja competitiva.",
+    author: "Elena Rostova",
+    role: "VP de Producto, Optikka"
+  },
+  {
+    quote: "Diez días desde el inicio hasta la identidad completa, el sitio y el video de lanzamiento. La calidad de ejecución fue lo que nos enganchó. La velocidad es lo que nos hizo clientes de por vida.",
+    author: "Marcus Vance",
+    role: "Fundador, ClientIQ"
+  },
+  {
+    quote: "Finalmente tenemos el poder creativo de un estudio de primer nivel, sin los tiempos de un estudio de primer nivel.",
+    author: "Sarah Jenkins",
+    role: "Líder de Crecimiento, Outcrowd"
+  }
+];
+
+const faqs = [
+  {
+    q: "¿Cómo entregan sprints en semanas, no en trimestres?",
+    a: "Emparejamos diseñadores experimentados con flujos de IA automatizados. Esto elimina el trabajo repetitivo de renderizado, permitiéndonos enfocarnos en la dirección de arte, la narrativa y la ejecución de sistemas de alta calidad."
+  },
+  {
+    q: "¿El trabajo es original y adaptado a mi marca?",
+    a: "Sí. Cada marca y activo se crea desde cero. Construimos tableros de diseño, entrenamos modelos de imagen específicos para tu marca y estructuramos sistemas de diseño vectoriales originales. Nunca usamos imágenes crudas listas de IA sin curaduría."
+  },
+  {
+    q: "¿Podemos contratarlos con un retenedor mensual?",
+    a: "Ofrecemos el programa 'Socio de Estudio' con tarifa plana mensual para equipos que realizan entregas semanales. Para lanzamientos de objetivos únicos, recomendamos nuestros sprints estructurados de Identidad o Lanzamiento."
+  },
+  {
+    q: "¿Recibo la propiedad total del código y de los archivos?",
+    a: "Por supuesto. Obtienes el 100% de la propiedad de los códigos base de Astro/React, archivos Figma editables, animaciones 3D y los modelos privados que entrenemos para tu marca."
+  }
+];
+---
+
+<Layout title="AI-powered-hq — Ideas entran. Marcas salen. Creado con IA">
+  {/* Hero Section */}
+  <Hero client:load />
+
+  {/* Logo Row */}
+  <LogoRow client:load />
+
+  {/* How the studio runs (Bento Grid) */}
+  <section class="py-20 lg:py-28 relative">
+    <div class="mx-auto max-w-6xl px-6">
+      <SectionHead 
+        eyebrow="Cómo opera el estudio"
+        title="Ideas entran. Marcas salen. Creado con IA."
+        description="AI-powered-hq es un motor creativo para la próxima generación de marcas. El gusto humano define el rumbo; la IA multiplica el rendimiento, desde sistemas de identidad hasta campañas de lanzamiento en días, no trimestres."
+      />
+      <BentoGrid client:load />
+    </div>
+  </section>
+
+  {/* What we do (Service Grid) */}
+  <section class="py-20 lg:py-28 relative border-t border-rule bg-card/5">
+    <div class="mx-auto max-w-6xl px-6">
+      <SectionHead 
+        eyebrow="Qué hacemos"
+        title="Cuatro disciplinas. Un solo motor creativo."
+        description="Emparejamos diseñadores experimentados con flujos de IA a la medida, para que cada entregable sea más veloz, sofisticado y con calidad de autor."
+      />
+      <ServiceGrid client:load />
+    </div>
+  </section>
+
+  {/* Testimonials */}
+  <section class="py-20 lg:py-28 relative border-t border-rule">
+    <div class="mx-auto max-w-6xl px-6">
+      <SectionHead 
+        eyebrow="Testimonios"
+        title="Resultados listos para publicar. Velocidad insuperable."
+        description="Esto es lo que dicen nuestros socios de startups sobre nuestra velocidad y calidad creativa."
+      />
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+        {testimonials.map((t) => (
+          <div class="bg-card border border-rule p-8 rounded-3xl shadow-soft-lift flex flex-col justify-between hover:border-accent/40 transition-colors">
+            <p class="text-base text-fg leading-relaxed italic">
+              “{t.quote}”
+            </p>
+            <div class="mt-8">
+              <h4 class="text-sm font-bold text-fg">{t.author}</h4>
+              <p class="text-xs text-fg-muted mt-0.5">{t.role}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* Accordion FAQ Section */}
+  <section id="faq" class="py-20 lg:py-28 relative border-t border-rule bg-card/5">
+    <div class="mx-auto max-w-6xl px-6">
+      <SectionHead 
+        eyebrow="Preguntas frecuentes"
+        title="Todo lo que necesitas saber."
+        description="¿Tienes preguntas sobre nuestros sprints, modelos o entregables? Aquí tienes las respuestas."
+      />
+
+      <div class="max-w-3xl mx-auto flex flex-col gap-4 mt-8">
+        {faqs.map((faq) => (
+          <div class="bg-card border border-rule rounded-2xl p-6 shadow-sm">
+            <h4 class="text-base font-bold text-fg flex items-center gap-2">
+              <HelpCircle className="size-4.5 text-accent shrink-0" />
+              {faq.q}
+            </h4>
+            <p class="text-sm text-fg-muted mt-3 leading-relaxed pl-6">
+              {faq.a}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* CTA Section */}
+  <section class="py-20 lg:py-32 relative border-t border-rule bg-gradient-to-b from-transparent to-accent/5">
+    <div class="mx-auto max-w-4xl px-6 text-center flex flex-col items-center gap-8">
+      <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight text-fg">
+        Construyamos algo <br class="hidden sm:block" />
+        que trascienda.
+      </h2>
+      <p class="text-lg text-fg-muted max-w-xl leading-relaxed">
+        Cuéntanos sobre tu marca, el lanzamiento o la meta. Enviaremos una propuesta a la medida en un solo día hábil.
+      </p>
+      <div class="flex flex-wrap justify-center items-center gap-4">
+        <a href="/contact" class="btn-primary">
+          Iniciar proyecto
+          <ArrowRight className="size-4" />
+        </a>
+        <a href="/work" class="btn-ghost">
+          Ver portafolio
+          <ChevronRight className="size-4" />
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

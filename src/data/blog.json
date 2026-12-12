@@ -1,0 +1,90 @@
+[
+  {
+    "slug": "art-direction-in-the-age-of-ai",
+    "title": "Dirección de arte en la era de la IA",
+    "date": "Abr 08, 2026",
+    "category": "Ensayo",
+    "readTime": "4 min",
+    "description": "Cuando el costo de producción de una imagen se reduce a cero, la escasez se desplaza hacia arriba en la cadena de valor. Esto es lo que se mantuvo valioso y lo que no.",
+    "paragraphs": [
+      "Durante mucho tiempo, la dirección de arte significó guiar a un equipo de especialistas a lo largo de semanas de producción. La escasez era el tiempo y el acceso: a fotógrafos, estudios, retocadores.",
+      "Cuando el costo de producción de una imagen se reduce a cero, la escasez se desplaza hacia arriba. El gusto se compone. Los sistemas se componen. La capacidad de observar 400 resultados y elegir los tres que vale la pena publicar se compone.",
+      "Este es un breve ensayo sobre dónde hemos aterrizado después de dos años de envíos con flujos híbridos de IA: qué se volvió realmente más fácil, qué se volvió más difícil y qué tuvimos que desaprender.",
+      "En primer lugar, la curaduría es la nueva creación. En el pasado, el cuello de botella era la velocidad para ejecutar una sola idea. Hoy en día, el cuello de botella es la velocidad para evaluar cien ideas. El talento ya no está en renderizar el trazo, sino en reconocer qué trazo lleva el alma del proyecto.",
+      "En segundo lugar, el pensamiento sistémico supera al pulido local. Un gráfico hermoso y aislado es barato. Un sistema de identidad de marca completo que se escala a través de medios impresos, digitales y de movimiento manteniendo una voz cohesiva es increíblemente difícil. La IA sobresale en la variación, pero requiere la dirección humana para mantener la coherencia.",
+      "En conclusión, encontramos que la IA no ha reemplazado al diseñador; lo ha elevado a director. Aquellos que pueden articular una visión, dirigir un flujo y curar con un ojo implacable son más valiosos que nunca."
+    ],
+    "nextSlug": "how-we-ship-identities-in-eleven-days",
+    "nextTitle": "Cómo entregamos identidades en once días"
+  },
+  {
+    "slug": "how-we-ship-identities-in-eleven-days",
+    "title": "Cómo entregamos identidades en once días",
+    "date": "Mar 22, 2026",
+    "category": "Proceso",
+    "readTime": "5 min",
+    "description": "Un desglose honesto de la canalización, el perfil del equipo y el ritmo de revisión detrás de nuestros sprints de marca más rápidos.",
+    "paragraphs": [
+      "Comenzar un cambio de marca a menudo puede sentirse como embarcarse en un viaje largo y sinuoso sin un destino claro. Las agencias tradicionales estructuran estos proyectos en seis meses. Nosotros lo hacemos en once días.",
+      "Esta velocidad no se logra trabajando más horas o saltándose pasos cruciales, sino diseñando una canalización personalizada que elimina el retraso administrativo e integra bucles de retroalimentación en tiempo real.",
+      "El perfil de nuestro equipo es cerrado y plano: un diseñador senior, un ingeniero de prompts de IA y un estratega de marca. Realizamos reuniones diarias de pie directamente en un espacio de trabajo de Figma, lo que permite al cliente ver evolucionar las variaciones en tiempo real.",
+      "Al aprovechar generadores de imágenes personalizados previamente entrenados en el sector del cliente y el moodboard de diseño, generamos cientos de vectores de diseño iniciales en horas en lugar de días. La curaduría comienza de inmediato.",
+      "En el día cinco, cerramos el logotipo y el sistema de marca. En el día ocho, probamos la identidad en diseños digitales, tarjetas sociales y anuncios simulados. Para el día once, el sistema de marca completo se exporta, se documenta y se entrega.",
+      "El resultado es una identidad de marca altamente enfocada que aterriza con relevancia de mercado inmediata. La velocidad fuerza la toma de decisiones y evita el exceso de pensamiento, manteniendo alta la energía creativa."
+    ],
+    "nextSlug": "stop-building-design-systems-in-a-vacuum",
+    "nextTitle": "Deja de construir sistemas de diseño en el vacío"
+  },
+  {
+    "slug": "stop-building-design-systems-in-a-vacuum",
+    "title": "Deja de construir sistemas de diseño en el vacío",
+    "date": "Mar 04, 2026",
+    "category": "Opinión",
+    "readTime": "3 min",
+    "description": "La mayoría de los sistemas mueren el día en que un diseñador real intenta usarlos. Así es como mantenemos los nuestros con vida.",
+    "paragraphs": [
+      "Existe una tendencia creciente en los equipos de diseño de pasar meses construyendo sistemas de diseño complejos y a prueba de balas en Figma antes de diseñar una sola página del producto real.",
+      "Esto es diseño en el vacío, y es una receta para el esfuerzo de diseño desperdiciado. Un sistema es tan bueno como los diseños que permite. Si un sistema es demasiado rígido, los diseñadores lo ignorarán. Si es demasiado flexible, la consistencia se desmorona.",
+      "Creemos que los sistemas de diseño deben construirse de manera inductiva, no deductiva. Comienza diseñando los flujos principales y las páginas de marketing. Busca patrones recurrentes y extráelos en componentes después del hecho.",
+      "Este método garantiza que cada componente de la biblioteca haya sido probado en el mundo real en un diseño real antes de ser codificado. Mantiene el sistema práctico, fluido y profundamente de acuerdo con las necesidades reales del producto.",
+      "Mantén tu sistema de diseño ágil, itera sobre pantallas reales y deja que los componentes se ganen su lugar en tu biblioteca."
+    ],
+    "nextSlug": "fine-tuning-is-a-creative-decision",
+    "nextTitle": "El ajuste fino es una decisión creativa"
+  },
+  {
+    "slug": "fine-tuning-is-a-creative-decision",
+    "title": "El ajuste fino es una decisión creativa",
+    "date": "Feb 15, 2026",
+    "category": "Notas",
+    "readTime": "4 min",
+    "description": "Tratar la selección de modelos y el ajuste fino (fine-tuning) como una elección artesanal, no como un problema de operaciones.",
+    "paragraphs": [
+      "En muchas agencias, la selección de modelos de IA se trata como una tarea de TI o de operaciones: se utiliza el modelo que sea más barato o más rápido. Creemos que esto es un gran error creativo.",
+      "Los diferentes de difusión y modelos de lenguaje tienen firmas estéticas, sesgos y texturas distintas. Tratarlos como materias primas uniformes es como tratar las acuarelas, la pintura al óleo y el carboncillo como el mismo medio.",
+      "Cuando iniciamos un nuevo sprint de marca, dedicamos las primeras 48 horas a seleccionar la base del modelo adecuada y a entrenar puntos de control de LoRA personalizados adaptados específicamente a la estética deseada.",
+      "Una marca que necesita una sensación editorial cruda requiere un conjunto de entrenamiento y una configuración de modelo completamente diferentes a los de un producto SaaS elegante y de alta gama. Los parámetros de ajuste como la escala CFG, los pasos y los pesos de los prompts son controles creativos.",
+      "Al tratar el ajuste fino como una disciplina creativa central, creamos lenguajes visuales únicos y alineados con la marca que no se pueden replicar con prompts genéricos listos para usar."
+    ],
+    "nextSlug": "what-we-learned-shipping-300-sites",
+    "nextTitle": "Lo que aprendimos al entregar 300 sitios"
+  },
+  {
+    "slug": "what-we-learned-shipping-300-sites",
+    "title": "Lo que aprendimos al entregar 300 sitios",
+    "date": "Jan 28, 2026",
+    "category": "Retrospectiva",
+    "readTime": "6 min",
+    "description": "Después de trescientos lanzamientos en producción, los modos de falla riman. Aquí está la lista corta.",
+    "paragraphs": [
+      "Después de entregar más de trescientos sitios web y aplicaciones de producción, comienzas a ver patrones en cómo los proyectos tienen éxito y, lo que es más importante, en cómo fallan.",
+      "El modo de falla más común es la expansión del alcance disfrazada de 'pulido'. Un proyecto que está completo al 90% se queda estancado en un bucle de revisión infinito porque los interesados están ansiosos por el día del lanzamiento.",
+      "Combatimos esto imponiendo plazos de sprint estrictos. El impulso es una fuerza creativa; cuando un proyecto se prolonga, el entusiasmo inicial se desvanece y el resultado final se resiente.",
+      "Otra lección importante es que el código personalizado debe guardarse para el núcleo interactivo. El uso de frameworks estándar y robustos como Astro y Tailwind garantiza que el sitio siga siendo rápido, mantenible y amigable para el SEO desde el primer momento.",
+      "Optimiza las imágenes sin descanso, mantén los scripts al mínimo y crea diseños que sean responsivos por defecto. A el sitio rápido que se carga en 200 ms siempre convertirá mejor que un sitio lento con archivos 3D pesados.",
+      "En última instancia, entregar es un hábito. Los equipos que lanzan, miden e iteran siempre superarán a los equipos que pasan meses puliendo un sitio en un entorno de pruebas."
+    ],
+    "nextSlug": "art-direction-in-the-age-of-ai",
+    "nextTitle": "Dirección de arte en la era de la IA"
+  }
+]

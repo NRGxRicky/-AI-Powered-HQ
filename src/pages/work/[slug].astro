@@ -1,0 +1,114 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import projects from '../../data/projects.json';
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
+
+export async function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project }
+  }));
+}
+
+const { project } = Astro.props;
+---
+
+<Layout 
+  title={`${project.title} — AI-powered-hq`}
+  description={project.subtitle}
+>
+  <div class="relative mx-auto max-w-5xl px-6 py-8 flex flex-col gap-12">
+    {/* Navigation header */}
+    <div class="flex items-center justify-between border-b border-rule pb-6">
+      <a href="/work" class="btn-ghost !px-3 !py-1.5 text-xs flex items-center gap-1.5">
+        <ArrowLeft className="size-3.5" />
+        Ver portafolio
+      </a>
+      <div class="flex items-center gap-2">
+        <span class="chip font-bold !py-1 !px-2.5 !text-[10px]">{project.category}</span>
+        <span class="text-xs font-mono font-bold text-fg-muted">{project.year}</span>
+      </div>
+    </div>
+
+    {/* Title block */}
+    <div class="flex flex-col gap-4 max-w-3xl">
+      <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-fg">
+        {project.title}
+      </h1>
+      <p class="text-lg text-fg-muted leading-relaxed">
+        {project.subtitle}
+      </p>
+    </div>
+
+    {/* Big Showcase Image */}
+    <div class="w-full aspect-[16/9] rounded-[24px] overflow-hidden border border-rule shadow-card relative bg-card-2">
+      <img 
+        src={project.imageUrl} 
+        alt={project.title} 
+        class="w-full h-full object-cover"
+      />
+    </div>
+
+    {/* The Brief, The Bet, The Delivery Grid */}
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 mt-4 border-t border-rule pt-12">
+      
+      {/* Column 1: The Brief */}
+      <div class="flex flex-col gap-4">
+        <h3 class="text-xs font-mono uppercase tracking-[0.2em] text-accent font-bold">
+          01 / El Brief
+        </h3>
+        <h4 class="text-lg font-bold text-fg leading-snug">
+          El desafío que nos propusimos resolver.
+        </h4>
+        <p class="text-sm text-fg-muted leading-relaxed">
+          {project.brief}
+        </p>
+      </div>
+
+      {/* Column 2: The Bet */}
+      <div class="flex flex-col gap-4">
+        <h3 class="text-xs font-mono uppercase tracking-[0.2em] text-accent font-bold">
+          02 / La Apuesta
+        </h3>
+        <h4 class="text-lg font-bold text-fg leading-snug">
+          El enfoque creativo y técnico.
+        </h4>
+        <p class="text-sm text-fg-muted leading-relaxed">
+          {project.bet}
+        </p>
+      </div>
+
+      {/* Column 3: The Delivery */}
+      <div class="flex flex-col gap-4">
+        <h3 class="text-xs font-mono uppercase tracking-[0.2em] text-accent font-bold">
+          03 / La Entrega
+        </h3>
+        <h4 class="text-lg font-bold text-fg leading-snug">
+          Cómo se entregó y funcionó.
+        </h4>
+        <p class="text-sm text-fg-muted leading-relaxed">
+          {project.delivery}
+        </p>
+      </div>
+
+    </div>
+
+    {/* Next Project Footer Link */}
+    <div class="border-t border-rule mt-12 pt-12 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex flex-col items-start gap-1">
+        <span class="text-[10px] font-mono uppercase tracking-wider text-fg-muted">Siguiente proyecto</span>
+        <a 
+          href={`/work/${project.nextSlug}`}
+          class="text-xl font-bold text-fg hover:text-accent transition-colors flex items-center gap-1.5 group"
+        >
+          {project.nextTitle}
+          <ArrowRight className="size-5 group-hover:translate-x-1 transition-transform" />
+        </a>
+      </div>
+      <a href="/contact" class="btn-primary">
+        Inicia tu sprint
+        <ArrowUpRight className="size-4" />
+      </a>
+    </div>
+  </div>
+</Layout>

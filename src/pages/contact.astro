@@ -1,0 +1,58 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SectionHead from '../components/SectionHead.astro';
+import ContactForm from '../components/ContactForm.jsx';
+import { Mail, MessageSquare } from 'lucide-react';
+---
+
+<Layout title="Contacto — AI-powered-hq" description="Inicia un proyecto, solicita una propuesta o simplemente saluda. Respondemos en menos de 24 horas.">
+  <div class="relative mx-auto max-w-6xl px-6 py-12 flex flex-col gap-12">
+    
+    {/* Page Header */}
+    <SectionHead 
+      eyebrow="Contacto"
+      title="Cuéntanos sobre tu meta."
+      description="Completa nuestro planificador de briefs interactivo a continuación y armaremos tu equipo de trabajo y propuesta detallada en un solo día hábil."
+    />
+
+    {/* Form & Support Links grid */}
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      
+      {/* Contact Form Island */}
+      <div class="lg:col-span-8 w-full">
+        <ContactForm client:load />
+      </div>
+
+      {/* Support Info Side Card */}
+      <div class="lg:col-span-4 flex flex-col gap-6">
+        <div class="bg-card border border-rule p-6 rounded-2xl flex flex-col gap-4 shadow-sm">
+          <h4 class="text-sm font-bold text-fg flex items-center gap-2">
+            <Mail className="size-4 text-accent" />
+            ¿Prefieres correo directo?
+          </h4>
+          <p class="text-xs text-fg-muted leading-relaxed">
+            Si ya tienes un pliego de condiciones (RFP) o una presentación de diapositivas estructurada, envíala directamente a nuestro estudio:
+            <a href="mailto:hello@ai-powered-hq.studio" class="block font-semibold text-accent mt-2 hover:underline">
+              hello@ai-powered-hq.studio
+            </a>
+          </p>
+        </div>
+
+        <div class="bg-card border border-rule p-6 rounded-2xl flex flex-col gap-4 shadow-sm">
+          <h4 class="text-sm font-bold text-fg flex items-center gap-2">
+            <MessageSquare className="size-4 text-accent" />
+            Preguntas y Respuestas en vivo
+          </h4>
+          <p class="text-xs text-fg-muted leading-relaxed">
+            ¿Quieres conversar rápidamente sobre cómo calibrar un modelo o estructurar interfaces?
+            <a href="/#faq" class="block font-semibold text-accent mt-2 hover:underline">
+              Consulta las respuestas en nuestras preguntas frecuentes &rarr;
+            </a>
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</Layout>

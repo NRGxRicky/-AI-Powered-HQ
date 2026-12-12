@@ -1,0 +1,74 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import blog from '../../data/blog.json';
+import { ArrowRight } from 'lucide-react';
+---
+
+<Layout title="Blog — AI-powered-hq" description="Notas del estudio: ensayos, desgloses de procesos y experimentos de nuestros diseñadores, estrategas e ingenieros.">
+  <div class="relative mx-auto max-w-6xl px-6 py-12 flex flex-col gap-12">
+    
+    {/* Page Header */}
+    <SectionHead 
+      eyebrow="Lecturas"
+      title="Notas del estudio."
+      description="Ensayos, desgloses de procesos y experimentos de nuestros diseñadores, estrategas e ingenieros."
+    />
+
+    {/* Blog Posts List */}
+    <div class="flex flex-col gap-8 max-w-4xl mx-auto w-full mt-8">
+      {blog.map((post) => (
+        <a 
+          href={`/blog/${post.slug}`}
+          class="group bg-card border border-rule hover:border-accent/40 transition-colors p-8 rounded-3xl shadow-sm flex flex-col sm:flex-row gap-6 justify-between items-start"
+        >
+          <div class="flex-1 flex flex-col gap-4">
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-mono font-bold text-fg-muted">{post.date}</span>
+              <span class="size-1 rounded-full bg-rule-2"></span>
+              <span class="chip font-bold !py-0.5 !px-2.5 !text-[10px]">{post.category}</span>
+              <span class="size-1 rounded-full bg-rule-2"></span>
+              <span class="text-xs text-fg-muted font-normal">{post.readTime} de lectura</span>
+            </div>
+            
+            <div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold tracking-tight text-fg group-hover:text-accent transition-colors">
+                {post.title}
+              </h3>
+              <p class="text-sm text-fg-muted mt-2 leading-relaxed">
+                {post.description}
+              </p>
+            </div>
+          </div>
+
+          <span class="btn-ghost !p-3 rounded-xl border border-rule group-hover:bg-accent group-hover:text-white transition-colors flex items-center justify-center shrink-0 self-end sm:self-center">
+            <ArrowRight className="size-4" />
+          </span>
+        </a>
+      ))}
+    </div>
+
+    {/* Bottom Newsletter CTA */}
+    <div class="mt-20 py-16 border-t border-rule bg-card/10 rounded-3xl px-8 text-center flex flex-col items-center gap-6 max-w-4xl mx-auto w-full">
+      <h3 class="font-display text-3xl font-bold tracking-tight text-fg">
+        Recibe las notas del estudio en tu correo.
+      </h3>
+      <p class="text-sm text-fg-muted max-w-md leading-relaxed">
+        Un breve correo mensual: nuevos ensayos, detrás de escena y alguna vacante disponible.
+      </p>
+      <form class="flex flex-col sm:flex-row gap-3 w-full max-w-md mt-2" onsubmit="event.preventDefault()">
+        <input 
+          type="email" 
+          placeholder="Ingresa tu correo electrónico" 
+          required
+          class="flex-1 px-4 py-2.5 rounded-full border border-rule bg-card text-sm text-fg placeholder:text-fg-muted/60 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all"
+        />
+        <button type="submit" class="btn-primary py-2.5 px-6 justify-center text-xs gap-1.5 shrink-0">
+          Suscribirse
+          <ArrowRight className="size-4" />
+        </button>
+      </form>
+    </div>
+
+  </div>
+</Layout>
